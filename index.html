@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    .login-box { background: #f4f4f4; padding: 20px; border-radius: 8px; display: inline-block; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+    input { padding: 10px; font-size: 16px; margin-right: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 10px 15px; font-size: 16px; background: #1a73e8; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1557b0; }
+    #error { color: red; margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="login-box" id="loginForm">
+  <h3>Student Area Protected</h3>
+  <p>Please enter the password provided by your teacher:</p>
+  <input type="password" id="passwordBox" placeholder="Enter password">
+  <button onclick="checkPassword()">Enter</button>
+  <div id="error">Incorrect password. Try again.</div>
+</div>
+
+<div id="secretContent" style="display:none;">
+  <h2>Welcome, Students!</h2>
+  <p>You have successfully logged in. Put your protected course materials, links, or documents here.</p>
+  <!-- ADD YOUR ACTUAL CONTENT OR LINKS HERE -->
+</div>
+
+<script>
+  function checkPassword() {
+    // CHANGE 'your_password_here' TO WHATEVER PASSWORD YOU WANT
+    var correctPassword = "your_password_here";
+    var userPassword = document.getElementById("passwordBox").value;
+    
+    if (userPassword === correctPassword) {
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("secretContent").style.display = "block";
+    } else {
+      document.getElementById("error").style.display = "block";
+    }
+  }
+</script>
+
+</body>
+</html>
